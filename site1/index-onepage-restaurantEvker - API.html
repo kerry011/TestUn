@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Météo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #6dd5ed, #2193b0);
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      margin: 50px auto;
+      max-width: 500px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      margin-right: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background-color: #ff9800;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #e68900;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Application Météo</h1>
+    <form id="weatherForm">
+      <input type="text" id="cityInput" placeholder="Entrez une ville..." required>
+      <button type="submit">Rechercher</button>
+    </form>
+    <div id="weatherResult" class="result"></div>
+  </div>
+  <script>
+const apiKey = '1f0868ad4687f50e1fb0345863ecf1b0';   
+ const weatherForm = document.getElementById('weatherForm');
+    const cityInput = document.getElementById('cityInput');
+    const weatherResult = document.getElementById('weatherResult');
+
+    weatherForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      
+      const city = cityInput.value;
+      const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric&lang=fr`;
+
+      try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) throw new Error('Ville non trouvée');
+
+        const data = await response.json();
+        const { name, main, weather } = data;
+
+        weatherResult.innerHTML = `
+          <h2>${name}</h2>
+          <p>Température: ${main.temp}°C</p>
+          <p>Météo: ${weather[0].description}</p>
+          <p>Humidité: ${main.humidity}%</p>
+        `;
+      } catch (error) {
+        weatherResult.innerHTML = `<p style="color: red;">Erreur: ${error.message}</p>`;
+      }
+    });
+  </script>
+</body>
+</html>
